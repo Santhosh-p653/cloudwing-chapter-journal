@@ -86,15 +86,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: "A three-chapter personal journal about the sky, the beauty of the unpredictable, and the memories kept between the lines.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "BEYOND THE HORIZON — A personal journal" },
-      {
-        property: "og:description",
-        content: "A three-chapter personal journal about the sky, the beauty of the unpredictable, and the memories kept between the lines.",
-      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

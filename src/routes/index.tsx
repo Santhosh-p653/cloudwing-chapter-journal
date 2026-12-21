@@ -10,11 +10,36 @@ import {
   Sparkles,
   Sun,
 } from "lucide-react";
-import b2Photo from "@/assets/b2-spirit.jpg.asset.json";
+import b2Photo from "@/assets/b2-spirit.jpg";
+import abdPinkPhoto from "@/assets/abd-pink-2015.jpg";
 
 const bumblebeePassage = `The math says the wings are too small. Physics says the weight is too great. Every calculation insists it will never leave the launchpad. Yet, blind to the impossible, the bumblebee ignites—and claims the heavens anyway.
 
 I am born with wings. So, I am not meant for crawling, I have wings, I will fly.`;
+
+const motherVerse = `தன் வேர்களில் நீரைச் சேமித்து,
+கிளைகளுக்கு நிழலும் கனியும் தரும் மரத்தைப் போல—
+தனக்கென எதுவும் சேர்க்காமல் எனக்காகவே வாழும் வரம் நீ அம்மா!`;
+
+const helicopterPoem = `His bare feet grip the dry, unyielding earth,
+A rugged land where nothing comes with ease.
+He shields his eyes against the blinding glare,
+And reads the shifting patterns of the breeze.
+
+Above the ridge, a sudden thunder wakes,
+The rotor blades beat back the heavy air.
+It does not glide on luck or gentle winds;
+It fights the gravity that holds it there.
+
+He watches how it tilts to meet the gust,
+How every angle serves a calculated plan.
+It hovers steady in the roaring storm,
+The quiet triumph of a thinking man.
+
+The dust kicks up and stings against his face,
+He stands his ground and does not turn away.
+For now he knows the secret of the sky:
+With grit and tactics, weight can find a way.`;
 
 const passingGlance = `A stranger, once—
 or so I thought.
@@ -125,7 +150,7 @@ function Index() {
 
           <figure className="flight-visual">
             <img
-              src={b2Photo.url}
+              src={b2Photo}
               alt="A B-2 Spirit flying above bright white clouds under a deep blue sky"
               fetchPriority="high"
             />
@@ -220,18 +245,14 @@ function Index() {
             </section>
 
             <section className="game-card cricket-card" aria-labelledby="cricket-title">
-              <div className="stadium-art" aria-hidden="true">
-                <div className="stadium-glow stadium-glow-one" />
-                <div className="stadium-glow stadium-glow-two" />
-                <div className="stadium-bowl" />
-                <div className="stadium-pitch" />
-                <div className="batter-silhouette">
-                  <span className="batter-head" />
-                  <span className="batter-body" />
-                  <span className="batter-bat" />
-                </div>
-                <span className="stadium-caption">ONE MOMENT CAN CHANGE EVERYTHING</span>
-              </div>
+              <figure className="stadium-art">
+                <img
+                  src={abdPinkPhoto}
+                  alt="AB de Villiers celebrating in his 2015 South Africa Pink ODI jersey on a packed cricket ground"
+                />
+                <div className="stadium-image-shade" aria-hidden="true" />
+                <figcaption className="stadium-caption">ONE MOMENT CAN CHANGE EVERYTHING</figcaption>
+              </figure>
               <div className="game-copy">
                 <p className="eyebrow eyebrow-amber">02 · UNDER LIGHTS</p>
                 <h3 id="cricket-title">One percent is enough.</h3>
@@ -279,15 +300,25 @@ function Index() {
           </header>
 
           <div className="between-grid">
-            <section className="poem-sheet" aria-labelledby="poem-title">
-              <div className="poem-meta">
-                <span>FROM THE NOTEBOOK</span>
-                <span>01 · A POEM</span>
-              </div>
-              <h3 id="poem-title">A Passing Glance</h3>
-              <p className="poem-text">{passingGlance}</p>
-              <div className="poem-signoff" aria-hidden="true">a page kept close</div>
-            </section>
+            <div className="poem-column">
+              <section className="poem-sheet" aria-labelledby="poem-title">
+                <div className="poem-meta">
+                  <span>FROM THE NOTEBOOK</span>
+                  <span>01 · A POEM</span>
+                </div>
+                <h3 id="poem-title">A Passing Glance</h3>
+                <p className="poem-text">{passingGlance}</p>
+              </section>
+
+              <section className="poem-sheet" aria-label="Second poem from the notebook">
+                <div className="poem-meta">
+                  <span>FROM THE NOTEBOOK</span>
+                  <span>02 · A POEM</span>
+                </div>
+                <p className="poem-text">{helicopterPoem}</p>
+                <div className="poem-signoff" aria-hidden="true">a page kept close</div>
+              </section>
+            </div>
 
             <div className="memory-column">
               <section className="bharathiyar-card" aria-labelledby="bharathiyar-title">
@@ -304,22 +335,12 @@ function Index() {
                 <p className="tamil-last-line" lang="ta">வீழ்வே னென்று நினைத்தாயோ?</p>
               </section>
 
-              <section className="people-card" aria-labelledby="people-title">
-                <div className="section-label">
-                  <span className="archive-dot" aria-hidden="true" />
-                  <span>THE PEOPLE WHO STAY</span>
-                  <span className="years-mark">15+ YEARS</span>
+              <section className="mother-card" aria-label="Third poem from the notebook">
+                <div className="poem-meta">
+                  <span>FROM THE NOTEBOOK</span>
+                  <span>03 · A POEM</span>
                 </div>
-                <h3 id="people-title">Some memories deserve to stay.</h3>
-                <p>
-                  A few close friends, more than fifteen years in the making. Listening,
-                  long conversations, everyday support, and the ease of being yourself.
-                </p>
-                <div className="keepsake-pocket">
-                  <div className="keepsake-frame frame-note"><span>REAL NOTES</span></div>
-                  <div className="keepsake-frame frame-photo"><span>REAL PHOTOGRAPHS</span></div>
-                  <span className="pocket-caption">People who stayed, even as everything else changed.</span>
-                </div>
+                <blockquote className="mother-verse" lang="ta">{motherVerse}</blockquote>
               </section>
 
               <section className="everyday-card" aria-label="The everyday world">
